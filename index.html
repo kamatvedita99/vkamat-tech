@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef">
 <title>VKamat Tech Consulting | Full-stack solutions for your business</title>
 <meta name="description" content="Vedita Kamat, independent software consultant in Goa, India. full-stack solutions (.NET, Java, React, Excel), ETL, market data integrations, SQL optimisation, automation and GenAI workflows.">
 <style>
@@ -72,7 +73,53 @@ h2{font-size:32px;letter-spacing:-.015em;margin-bottom:12px}
 .contact .sub{margin:0 auto 20px}
 .mail{font-family:system-ui,sans-serif;font-size:24px;font-weight:700;text-decoration:none}
 footer{padding:20px 0 40px;text-align:center;color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.chartcard{order:-1}nav ul{display:none}.btn.o{margin:12px 0 0}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.chartcard{order:-1}}
+
+.hero{padding-left:24px;padding-right:24px}
+section,#contact{scroll-margin-top:72px}
+a,button{-webkit-tap-highlight-color:transparent}
+nav{position:sticky;top:0;z-index:20;background:var(--bg)}
+.btn,.card,.toggle{transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
+.btn:active,.toggle:active{transform:scale(.96)}
+.card:active{transform:scale(.985)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}}
+.menu-btn{display:none;width:44px;height:44px;border:1.5px solid var(--line);background:none;border-radius:12px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px}
+.swipe,.bar{display:none}
+.candle{transform-box:fill-box;transform-origin:center bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.candle{animation:none}.js .reveal{opacity:1;transform:none}}
+@media(max-width:760px){
+body{padding-bottom:92px;font-size:16.5px}
+.wrap{padding:0 20px}
+nav{padding:12px 0}
+.hero{padding:26px 20px 34px;gap:26px}
+.chartcard{order:0;padding:14px}
+.chartcard svg{max-height:200px}
+h1{font-size:35px}
+.lead{font-size:17px;margin:16px 0 22px}
+.hero .btn{display:block;text-align:center;margin:0 0 10px;padding:15px}
+.hero .btn.o{margin:0}
+section{padding:46px 0}
+h2{font-size:27px}
+.menu-btn{display:flex}
+.nav-right{gap:10px}
+nav ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 20px 14px;box-shadow:0 16px 30px rgba(0,0,0,.12)}
+nav ul.open{display:flex}
+nav ul a{display:block;padding:15px 0;font-size:18px;color:var(--ink);border-bottom:1px solid var(--line)}
+.snap-m{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:4px 20px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snap-m::-webkit-scrollbar{display:none}
+.snap-m>*{flex:0 0 80%;scroll-snap-align:center}
+.swipe{display:block;font:600 13px system-ui,sans-serif;color:var(--accent);margin:-18px 0 12px}
+.contact{padding:40px 18px}
+.mail{font-size:19px;word-break:break-all}
+.actions{display:none}
+.bar{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30}
+.bar .btn{flex:1;text-align:center;padding:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.btn.o{margin:0}
+}
 </style>
 <script>
 (function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
@@ -83,6 +130,7 @@ document.documentElement.setAttribute("data-theme",t)})();
 <body>
 <nav><div class="wrap"><a class="logo" href="#top">VKamat Tech Consulting</a>
 <div class="nav-right"><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#ethics">Work ethic</a></li><li><a href="#how">How I work</a></li><li><a href="#contact">Contact</a></li></ul>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <button class="toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme">Dark</button></div></div></nav>
 
 <div class="ticker" aria-hidden="true"><div class="track">
@@ -101,15 +149,15 @@ document.documentElement.setAttribute("data-theme",t)})();
 <div class="hd"><span>DATA &rarr; API &rarr; SCREEN</span><b>&#9650; LIVE BUILD</b></div>
 <svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
 <line class="grid-l" x1="0" y1="50" x2="320" y2="50"/><line class="grid-l" x1="0" y1="110" x2="320" y2="110"/><line class="grid-l" x1="0" y1="170" x2="320" y2="170"/><line class="grid-l" x1="0" y1="230" x2="320" y2="230"/>
-<line class="wick" x1="28" y1="170" x2="28" y2="225"/><rect class="up" x="20" y="185" width="16" height="30" rx="2"/>
-<line class="wick" x1="62" y1="160" x2="62" y2="215"/><rect class="dn" x="54" y="172" width="16" height="28" rx="2"/>
-<line class="wick" x1="96" y1="150" x2="96" y2="205"/><rect class="up" x="88" y="160" width="16" height="32" rx="2"/>
-<line class="wick" x1="130" y1="125" x2="130" y2="180"/><rect class="up" x="122" y="135" width="16" height="34" rx="2"/>
-<line class="wick" x1="164" y1="115" x2="164" y2="165"/><rect class="dn" x="156" y="128" width="16" height="26" rx="2"/>
-<line class="wick" x1="198" y1="95" x2="198" y2="150"/><rect class="up" x="190" y="105" width="16" height="32" rx="2"/>
-<line class="wick" x1="232" y1="70" x2="232" y2="125"/><rect class="up" x="224" y="80" width="16" height="34" rx="2"/>
-<line class="wick" x1="266" y1="65" x2="266" y2="112"/><rect class="dn" x="258" y="76" width="16" height="24" rx="2"/>
-<line class="wick" x1="300" y1="35" x2="300" y2="95"/><rect class="up" x="292" y="45" width="16" height="38" rx="2"/>
+<g class="candle" style="animation-delay:0.15s"><line class="wick" x1="28" y1="170" x2="28" y2="225"/><rect class="up" x="20" y="185" width="16" height="30" rx="2"/></g>
+<g class="candle" style="animation-delay:0.30s"><line class="wick" x1="62" y1="160" x2="62" y2="215"/><rect class="dn" x="54" y="172" width="16" height="28" rx="2"/></g>
+<g class="candle" style="animation-delay:0.45s"><line class="wick" x1="96" y1="150" x2="96" y2="205"/><rect class="up" x="88" y="160" width="16" height="32" rx="2"/></g>
+<g class="candle" style="animation-delay:0.60s"><line class="wick" x1="130" y1="125" x2="130" y2="180"/><rect class="up" x="122" y="135" width="16" height="34" rx="2"/></g>
+<g class="candle" style="animation-delay:0.75s"><line class="wick" x1="164" y1="115" x2="164" y2="165"/><rect class="dn" x="156" y="128" width="16" height="26" rx="2"/></g>
+<g class="candle" style="animation-delay:0.90s"><line class="wick" x1="198" y1="95" x2="198" y2="150"/><rect class="up" x="190" y="105" width="16" height="32" rx="2"/></g>
+<g class="candle" style="animation-delay:1.05s"><line class="wick" x1="232" y1="70" x2="232" y2="125"/><rect class="up" x="224" y="80" width="16" height="34" rx="2"/></g>
+<g class="candle" style="animation-delay:1.20s"><line class="wick" x1="266" y1="65" x2="266" y2="112"/><rect class="dn" x="258" y="76" width="16" height="24" rx="2"/></g>
+<g class="candle" style="animation-delay:1.35s"><line class="wick" x1="300" y1="35" x2="300" y2="95"/><rect class="up" x="292" y="45" width="16" height="38" rx="2"/></g>
 <polyline class="trend" points="28,205 96,178 164,142 232,98 300,60"/>
 </svg>
 <div class="ft"><span>Data</span><span>Services</span><span>Interface</span></div>
@@ -119,7 +167,8 @@ document.documentElement.setAttribute("data-theme",t)})();
 <section id="services"><div class="wrap">
 <h2>How I can help</h2>
 <p class="sub">Practical engineering for teams that need things built well, not just built.</p>
-<div class="grid">
+<p class="swipe">Swipe to see more &rarr;</p>
+<div class="grid snap-m">
 <div class="card"><h3>Full-stack solutions</h3><p>From database and APIs to the screen your team uses. I work in .NET, Java and React, and sometimes the right answer is a simple Excel solution. I pick whatever the business actually requires.</p></div>
 <div class="card"><h3>ETL and data pipelines</h3><p>Dependable ingestion and transformation, with checks that catch bad data before it reaches your users.</p></div>
 <div class="card"><h3>Market data integrations</h3><p>Bringing Bloomberg, Refinitiv/LSEG, S&amp;P Markit and MSCI data into your own systems.</p></div>
@@ -140,7 +189,8 @@ document.documentElement.setAttribute("data-theme",t)})();
 <section id="ethics"><div class="wrap">
 <h2>My work ethic</h2>
 <p class="sub">The principles I bring to every engagement.</p>
-<div class="ethics">
+<p class="swipe">Swipe to see more &rarr;</p>
+<div class="ethics snap-m">
 <div class="card"><h3>Understand first</h3><p>I spend time on the problem before the solution. Good answers come from knowing what you actually need and why.</p></div>
 <div class="card"><h3>Ideas, then evidence</h3><p>I come up with more than one approach, then measure rather than guess: performance, effort, risk and cost.</p></div>
 <div class="card"><h3>Decide on trade-offs</h3><p>Every choice gives something up. I lay out the trade-offs plainly, tell you which option I'd pick and why, and the decision stays yours.</p></div>
@@ -170,6 +220,24 @@ document.documentElement.setAttribute("data-theme",t)})();
 <p style="margin-top:14px" class="sans"><a href="https://www.linkedin.com/in/vedita-kamat-38465215b/">LinkedIn</a> · <a href="https://github.com/kamatvedita99">GitHub</a></p>
 </div></div>
 
+<div class="bar"><a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=kamatvedita99@gmail.com&su=Project%20enquiry%20for%20VKamat%20Tech%20Consulting" target="_blank" rel="noopener">Email</a><a class="btn wa" href="https://wa.me/919359944719?text=Hi%20Vedita%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp</a></div>
+<script>
+(function(){var r=document.documentElement,m=document.getElementById("menuBtn"),u=document.querySelector("nav ul");
+function close(){u.classList.remove("open");m.setAttribute("aria-expanded","false")}
+m.addEventListener("click",function(){var o=u.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+u.addEventListener("click",function(e){if(e.target.tagName==="A")close()});
+document.addEventListener("click",function(e){if(!e.target.closest("nav"))close()});
+document.addEventListener("click",function(e){if(e.target.closest(".btn,.toggle,.bar a")&&navigator.vibrate){try{navigator.vibrate(8)}catch(x){}}});
+var tc=document.querySelector('meta[name="theme-color"]');
+function tcol(){if(tc)tc.setAttribute("content",r.getAttribute("data-theme")==="dark"?"#16130f":"#faf6ef")}
+tcol();new MutationObserver(tcol).observe(r,{attributes:true,attributeFilter:["data-theme"]});
+var els=document.querySelectorAll("section h2,section .sub,.grid,.ethics,.how>div,.about p,.pills,.contact");
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+r.classList.add("js");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(e){e.classList.add("reveal");io.observe(e)})}
+})();
+</script>
 <footer>© <script>document.write(new Date().getFullYear())</script> VKamat Tech Consulting · Proprietorship · Goa, India<br>GSTIN: 30GELPK0861Q1Z3</footer>
 <script>
 (function(){var b=document.getElementById("themeToggle"),r=document.documentElement;
