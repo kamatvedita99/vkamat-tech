@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VKamat Tech Consulting | Full-stack solutions for your business</title>
+<meta name="description" content="Vedita Kamat, independent software consultant in Goa, India. full-stack solutions (.NET, Java, React, Excel), ETL, market data integrations, SQL optimisation, automation and GenAI workflows.">
+<style>
+:root{--bg:#faf6ef;--card:#fffdf8;--ink:#2b2622;--muted:#6f655b;--accent:#c4552d;--accent-hover:#a9441f;--btn-ink:#fff;--accent-soft:#f3dfd3;--line:#e8dfd2;--green:#3d5a4c;--up:#3d7a5c;color-scheme:light}
+[data-theme="dark"]{--bg:#16130f;--card:#1f1b16;--ink:#efe8dc;--muted:#a79d90;--accent:#e87d55;--accent-hover:#f29470;--btn-ink:#1a120d;--accent-soft:#33221a;--line:#332d25;--green:#243a30;--up:#5fb88a;color-scheme:dark}
+[data-theme="dark"] .chartcard .hd b{color:var(--up)}
+body{transition:background .25s,color .25s}
+.nav-right{display:flex;align-items:center;gap:26px}
+.toggle{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.toggle:hover{border-color:var(--accent);color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.btn.wa{background:#1fa855;color:#fff}.btn.wa:hover{background:#178a45}
+.ethics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.ethics .card h3{color:var(--accent)}
+.quote{margin-top:30px;font-size:20px;font-style:italic;color:var(--muted);max-width:680px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+h1,h2,h3,.sans,nav,.btn,.pill{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+nav{padding:22px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+nav ul a{color:var(--muted);text-decoration:none}nav ul a:hover{color:var(--accent)}
+.hero{padding:60px 0 80px;display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
+.hello{color:var(--accent);font-family:system-ui,sans-serif;font-weight:600;font-size:15px;margin-bottom:14px}
+h1{font-size:clamp(34px,5.5vw,52px);line-height:1.12;letter-spacing:-.02em;font-weight:700}
+.lead{color:var(--muted);font-size:19px;margin:22px 0 30px}
+.btn{display:inline-block;background:var(--accent);color:var(--btn-ink);padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{background:var(--accent-hover)}
+.btn.o{background:none;color:var(--ink);border:1.5px solid var(--ink);margin-left:10px}
+.btn.o:hover{background:var(--ink);color:var(--bg)}
+.chartcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.07)}
+.chartcard .hd{display:flex;justify-content:space-between;font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
+.chartcard .hd b{color:var(--green)}
+.chartcard svg{display:block;width:100%;height:auto}
+.chartcard .ft{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px;font:600 12px system-ui,sans-serif;color:var(--muted)}
+.chartcard .ft span{background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:999px}
+.up{fill:var(--up);stroke:var(--up)}.dn{fill:var(--accent);stroke:var(--accent)}
+.wick{stroke:var(--muted);stroke-width:1.5}
+.grid-l{stroke:var(--line);stroke-width:1}
+.trend{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 5;opacity:.45}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);overflow:hidden;white-space:nowrap;font:600 12.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--muted)}
+.ticker .track{display:inline-block;padding:10px 0;animation:tick 55s linear infinite}
+.ticker span{margin:0 18px}.ticker i{font-style:normal;color:var(--accent);margin:0 2px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .track{animation:none}html{scroll-behavior:auto}}
+section{padding:70px 0}
+h2{font-size:32px;letter-spacing:-.015em;margin-bottom:12px}
+.sub{color:var(--muted);max-width:600px;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15.5px;line-height:1.6}
+.band{background:var(--green);color:#f3efe6}
+.band h2{color:#fff}
+.band p{max-width:700px;margin-bottom:16px;color:#dfe6dd}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pill{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 16px;font-size:14px;color:#fff}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px}
+.how h3{font-size:17px;margin-bottom:4px}
+.how p{color:var(--muted);font-size:15.5px;line-height:1.6}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:system-ui,sans-serif;font-weight:700;margin-bottom:10px}
+.contact{text-align:center;background:var(--accent-soft);border-radius:24px;padding:60px 24px;margin-bottom:40px}
+.contact .sub{margin:0 auto 20px}
+.mail{font-family:system-ui,sans-serif;font-size:24px;font-weight:700;text-decoration:none}
+footer{padding:20px 0 40px;text-align:center;color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.chartcard{order:-1}nav ul{display:none}.btn.o{margin:12px 0 0}}
+</style>
+<script>
+(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}
+if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">VKamat Tech Consulting</a>
+<div class="nav-right"><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#ethics">Work ethic</a></li><li><a href="#how">How I work</a></li><li><a href="#contact">Contact</a></li></ul>
+<button class="toggle" id="themeToggle" type="button" aria-label="Switch between light and dark theme">Dark</button></div></div></nav>
+
+<div class="ticker" aria-hidden="true"><div class="track">
+<span>BLOOMBERG</span><i>&#9670;</i><span>REFINITIV / LSEG</span><i>&#9670;</i><span>S&amp;P MARKIT</span><i>&#9670;</i><span>MSCI</span><i>&#9670;</i><span>INSTRUMENT MASTER</span><i>&#9670;</i><span>PRICING</span><i>&#9670;</i><span>ETL</span><i>&#9670;</i><span>RECONCILIATION</span><i>&#9670;</i><span>FULL STACK</span><i>&#9670;</i><span>.NET</span><i>&#9670;</i><span>JAVA</span><i>&#9670;</i><span>REACT</span><i>&#9670;</i><span>SQL</span><i>&#9670;</i>
+<span>BLOOMBERG</span><i>&#9670;</i><span>REFINITIV / LSEG</span><i>&#9670;</i><span>S&amp;P MARKIT</span><i>&#9670;</i><span>MSCI</span><i>&#9670;</i><span>INSTRUMENT MASTER</span><i>&#9670;</i><span>PRICING</span><i>&#9670;</i><span>ETL</span><i>&#9670;</i><span>RECONCILIATION</span><i>&#9670;</i><span>FULL STACK</span><i>&#9670;</i><span>.NET</span><i>&#9670;</i><span>JAVA</span><i>&#9670;</i><span>REACT</span><i>&#9670;</i><span>SQL</span><i>&#9670;</i>
+</div></div>
+
+<header class="wrap hero" id="top">
+<div>
+<div class="hello">Hi, I'm Vedita.</div>
+<h1>Full-stack solutions, matched to what your business needs.</h1>
+<p class="lead">I'm an independent software consultant in Goa, India. For about five years I've built backend systems, data pipelines and vendor integrations for hedge fund technology teams. Now I do it for clients directly, end to end: .NET, Java, React, or even a well-built Excel workbook. I choose the right tool for the job, not the fashionable one.</p>
+<a class="btn" href="#contact">Work with me</a><a class="btn o" href="#services">What I offer</a>
+</div>
+<div class="chartcard" aria-hidden="true">
+<div class="hd"><span>DATA &rarr; API &rarr; SCREEN</span><b>&#9650; LIVE BUILD</b></div>
+<svg viewBox="0 0 320 250" xmlns="http://www.w3.org/2000/svg">
+<line class="grid-l" x1="0" y1="50" x2="320" y2="50"/><line class="grid-l" x1="0" y1="110" x2="320" y2="110"/><line class="grid-l" x1="0" y1="170" x2="320" y2="170"/><line class="grid-l" x1="0" y1="230" x2="320" y2="230"/>
+<line class="wick" x1="28" y1="170" x2="28" y2="225"/><rect class="up" x="20" y="185" width="16" height="30" rx="2"/>
+<line class="wick" x1="62" y1="160" x2="62" y2="215"/><rect class="dn" x="54" y="172" width="16" height="28" rx="2"/>
+<line class="wick" x1="96" y1="150" x2="96" y2="205"/><rect class="up" x="88" y="160" width="16" height="32" rx="2"/>
+<line class="wick" x1="130" y1="125" x2="130" y2="180"/><rect class="up" x="122" y="135" width="16" height="34" rx="2"/>
+<line class="wick" x1="164" y1="115" x2="164" y2="165"/><rect class="dn" x="156" y="128" width="16" height="26" rx="2"/>
+<line class="wick" x1="198" y1="95" x2="198" y2="150"/><rect class="up" x="190" y="105" width="16" height="32" rx="2"/>
+<line class="wick" x1="232" y1="70" x2="232" y2="125"/><rect class="up" x="224" y="80" width="16" height="34" rx="2"/>
+<line class="wick" x1="266" y1="65" x2="266" y2="112"/><rect class="dn" x="258" y="76" width="16" height="24" rx="2"/>
+<line class="wick" x1="300" y1="35" x2="300" y2="95"/><rect class="up" x="292" y="45" width="16" height="38" rx="2"/>
+<polyline class="trend" points="28,205 96,178 164,142 232,98 300,60"/>
+</svg>
+<div class="ft"><span>Data</span><span>Services</span><span>Interface</span></div>
+</div>
+</header>
+
+<section id="services"><div class="wrap">
+<h2>How I can help</h2>
+<p class="sub">Practical engineering for teams that need things built well, not just built.</p>
+<div class="grid">
+<div class="card"><h3>Full-stack solutions</h3><p>From database and APIs to the screen your team uses. I work in .NET, Java and React, and sometimes the right answer is a simple Excel solution. I pick whatever the business actually requires.</p></div>
+<div class="card"><h3>ETL and data pipelines</h3><p>Dependable ingestion and transformation, with checks that catch bad data before it reaches your users.</p></div>
+<div class="card"><h3>Market data integrations</h3><p>Bringing Bloomberg, Refinitiv/LSEG, S&amp;P Markit and MSCI data into your own systems.</p></div>
+<div class="card"><h3>Fund and financial data platforms</h3><p>Reference data and data infrastructure behind portfolio, risk and operations work.</p></div>
+<div class="card"><h3>SQL optimisation</h3><p>Faster queries, better indexing and calmer databases.</p></div>
+<div class="card"><h3>Automation and GenAI</h3><p>Removing repetitive manual steps and bringing GenAI into workflows where it genuinely helps.</p></div>
+<div class="card"><h3>Websites and internal tools</h3><p>Clear, fast websites, React front ends and small internal tools, built properly and kept simple to maintain.</p></div>
+<div class="card"><h3>Consulting</h3><p>Architecture reviews and honest technical advice before you commit to a build.</p></div>
+</div></div></section>
+
+<section class="band" id="about"><div class="wrap">
+<h2>About me</h2>
+<p>I started my career as a fresher at a technology firm serving hedge funds, and learned the craft on real systems where wrong numbers have real consequences. That shaped how I work: careful about data quality, clear about trade-offs, and focused on code that others can maintain.</p>
+<p>I'm strongest where engineering meets capital markets. I can follow the finance conversation as well as the technical one, which saves time on both sides. I work remotely and am comfortable collaborating across time zones.</p>
+<div class="pills"><span class="pill">Full-stack</span><span class="pill">.NET</span><span class="pill">Java</span><span class="pill">React</span><span class="pill">Excel</span><span class="pill">SQL</span><span class="pill">ETL</span><span class="pill">Market data</span><span class="pill">Clean architecture</span><span class="pill">GenAI workflows</span></div>
+</div></section>
+
+<section id="ethics"><div class="wrap">
+<h2>My work ethic</h2>
+<p class="sub">The principles I bring to every engagement.</p>
+<div class="ethics">
+<div class="card"><h3>Understand first</h3><p>I spend time on the problem before the solution. Good answers come from knowing what you actually need and why.</p></div>
+<div class="card"><h3>Ideas, then evidence</h3><p>I come up with more than one approach, then measure rather than guess: performance, effort, risk and cost.</p></div>
+<div class="card"><h3>Decide on trade-offs</h3><p>Every choice gives something up. I lay out the trade-offs plainly, tell you which option I'd pick and why, and the decision stays yours.</p></div>
+<div class="card"><h3>Honest, never oversold</h3><p>If something is hard, risky or not worth building, I'll say so. I'd rather under-promise and deliver than the reverse.</p></div>
+<div class="card"><h3>Genuinely enthusiastic</h3><p>I love this domain and I love solving problems. That energy goes into the work, and into helping your business grow.</p></div>
+</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>How I work</h2>
+<p class="sub">Straightforward and low-friction.</p>
+<div class="how">
+<div><div class="num">1</div><h3>We talk</h3><p>A short call so I understand the problem and what success looks like.</p></div>
+<div><div class="num">2</div><h3>I scope it</h3><p>A clear plan and estimate before work starts.</p></div>
+<div><div class="num">3</div><h3>I build</h3><p>Regular updates, tested code and documentation as we go.</p></div>
+<div><div class="num">4</div><h3>We hand over</h3><p>A clean handover, with ongoing support if you want it.</p></div>
+</div></div></section>
+
+<div class="wrap"><div class="contact" id="contact">
+<h2>Let's talk about your project</h2>
+<p class="sub">A few lines about what you need is plenty to start. I usually reply within a couple of business days.</p>
+<a class="mail" href="mailto:kamatvedita99@gmail.com">kamatvedita99@gmail.com</a>
+<div class="actions">
+<a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=kamatvedita99@gmail.com&su=Project%20enquiry%20for%20VKamat%20Tech%20Consulting" target="_blank" rel="noopener">Email me in Gmail</a>
+<a class="btn wa" href="https://wa.me/919359944719?text=Hi%20Vedita%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
+<p style="margin-top:14px" class="sans"><a href="https://www.linkedin.com/in/vedita-kamat-38465215b/">LinkedIn</a> · <a href="https://github.com/kamatvedita99">GitHub</a></p>
+</div></div>
+
+<footer>© <script>document.write(new Date().getFullYear())</script> VKamat Tech Consulting · Proprietorship · Goa, India<br>GSTIN: 30GELPK0861Q1Z3</footer>
+<script>
+(function(){var b=document.getElementById("themeToggle"),r=document.documentElement;
+function label(){b.textContent=r.getAttribute("data-theme")==="dark"?"Light":"Dark"}
+label();
+b.addEventListener("click",function(){var n=r.getAttribute("data-theme")==="dark"?"light":"dark";
+r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}label()})})();
+</script>
+</body>
+</html>
